@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Modern Calculator - Responsive</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      overflow: auto;
+      padding: 1rem;
+    }
+
+    .calculator {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .title {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .display {
+      width: 100%;
+      height: clamp(70px, 12vh, 100px);
+      border: none;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      padding: 0.875rem 1.25rem;
+      font-size: clamp(1.2rem, 6vw, 2.5rem);
+      text-align: right;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      outline: none;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+      font-weight: 500;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.875rem;
+    }
+
+    button {
+      width: 100%;
+      height: clamp(55px, 8vw, 75px);
+      border: none;
+      border-radius: 18px;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+      
+      /* Perfect alignment */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .operator {
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+    }
+
+    .operator:hover {
+      background: linear-gradient(135deg, #fbbf24, #fb923c);
+    }
+
+    .equal {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .equal:hover {
+      background: linear-gradient(135deg, #34d399, #10b981);
+    }
+
+    .clear {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .clear:hover {
+      background: linear-gradient(135deg, #f87171, #ef4444);
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+
+    /* === Responsive Breakpoints === */
+
+    /* Tablet and small desktop */
+    @media (max-width: 768px) {
+      .calculator {
+        max-width: 450px;
+        padding: 1.25rem;
+      }
+      
+      .buttons {
+        gap: 0.75rem;
+      }
+    }
+
+    /* Mobile landscape */
+    @media (max-width: 600px) and (orientation: landscape) {
+      body {
+        padding: 0.75rem;
+      }
+      
+      .calculator {
+        max-width: 90%;
+        padding: 1rem;
+      }
+      
+      .buttons {
+        gap: 0.625rem;
+      }
+      
+      button {
+        height: 50px;
+      }
+      
+      .display {
+        height: 60px;
+        margin-bottom: 0.875rem;
+      }
+      
+      .title {
+        margin-bottom: 0.75rem;
+      }
+    }
+
+    /* Mobile portrait */
+    @media (max-width: 480px) {
+      .calculator {
+        max-width: 100%;
+        padding: 1rem;
+        border-radius: 24px;
+      }
+      
+      .buttons {
+        gap: 0.625rem;
+      }
+      
+      button {
+        height: 58px;
+        border-radius: 14px;
+      }
+      
+      .display {
+        border-radius: 16px;
+        padding: 0.75rem 1rem;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      .calculator {
+        padding: 0.875rem;
+      }
+      
+      .buttons {
+        gap: 0.5rem;
+      }
+      
+      button {
+        height: 52px;
+        font-size: 1rem;
+        border-radius: 12px;
+      }
+      
+      .display {
+        height: 65px;
+        margin-bottom: 1rem;
+      }
+    }
+
+    /* Extra small devices */
+    @media (max-width: 320px) {
+      .calculator {
+        padding: 0.75rem;
+      }
+      
+      .buttons {
+        gap: 0.5rem;
+      }
+      
+      button {
+        height: 48px;
+        font-size: 0.9rem;
+        border-radius: 10px;
+      }
+      
+      .display {
+        height: 58px;
+        font-size: 1.5rem;
+        padding: 0.625rem 0.875rem;
+      }
+      
+      .title {
+        font-size: 1.1rem;
+        margin-bottom: 0.875rem;
+      }
+    }
+
+    /* Touch optimization for mobile */
+    @media (hover: none) and (pointer: coarse) {
+      button {
+        transition: none;
+      }
+      
+      button:active {
+        transform: scale(0.97);
+      }
+    }
+
+    /* High-resolution screens */
+    @media (min-width: 1440px) {
+      .calculator {
+        max-width: 550px;
+      }
+      
+      button {
+        height: 85px;
+        font-size: 1.4rem;
+      }
+      
+      .display {
+        height: 110px;
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="calculator">
+    <div class="title">Modern Calculator</div>
+
+    <input type="text" id="display" class="display" readonly />
+
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+      <button class="operator" onclick="deleteLast()">⌫</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('%')">%</button>
+
+      <button class="zero" onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+      // Prevent multiple decimals
+      if (value === '.' && display.value.includes('.')) {
+        const lastNumber = display.value.split(/[\+\-\*\/\%]/).pop();
+        if (lastNumber.includes('.')) return;
+      }
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function deleteLast() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        // Replace ÷ and × for eval compatibility
+        let expression = display.value.replace(/÷/g, '/').replace(/×/g, '*');
+        
+        // Handle percentage
+        expression = expression.replace(/(\d+(?:\.\d+)?)%/g, (match, number) => {
+          return parseFloat(number) / 100;
+        });
+        
+        const result = eval(expression);
+        
+        // Handle floating point precision
+        display.value = Number.isInteger(result) ? result : parseFloat(result.toFixed(8));
+      } catch {
+        display.value = 'Error';
+        setTimeout(() => {
+          if (display.value === 'Error') clearDisplay();
+        }, 1500);
+      }
+    }
+
+    // Keyboard Support with improvements
+    document.addEventListener('keydown', (event) => {
+      const key = event.key;
+      
+      // Prevent default behavior for calculator keys
+      const controlKeys = ['Enter', 'Backspace', 'Escape', 'Delete'];
+      if (controlKeys.includes(key) || ['+', '-', '*', '/', '.', '%'].includes(key) || !isNaN(key)) {
+        event.preventDefault();
+      }
+
+      // Numbers
+      if (!isNaN(key)) {
+        appendValue(key);
+      }
+      
+      // Operators
+      else if (key === '+') appendValue('+');
+      else if (key === '-') appendValue('-');
+      else if (key === '*') appendValue('*');
+      else if (key === '/') appendValue('/');
+      else if (key === '%') appendValue('%');
+      else if (key === '.') appendValue('.');
+      
+      // Actions
+      else if (key === 'Enter') {
+        calculate();
+      }
+      else if (key === 'Backspace') {
+        deleteLast();
+      }
+      else if (key.toLowerCase() === 'c' || key === 'Escape' || key === 'Delete') {
+        clearDisplay();
+      }
+    });
+
+    // Prevent form submission and handle focus
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && document.activeElement === display) {
+        e.preventDefault();
+        calculate();
+      }
+    });
+
+    // Focus display on page load
+    window.addEventListener('load', () => {
+      display.focus();
+    });
+  </script>
+</body>
+</html>
